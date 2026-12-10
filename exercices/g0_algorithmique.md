@@ -175,7 +175,7 @@ Tour | q | somme/compteur
 - Si toutes les quantites valent zero, le compteur reste a zero et la division par zero genere une erreur (ZeroDivisionError).
 
 # Validation
-## Partie 1 - Vrai ou faux ? Justifiez en une ligne
+## Partie A - Vrai ou faux ? Justifiez en une ligne
 
 1. Faux, un algorithme doit contenir un debut et une fin. 
 
@@ -185,10 +185,9 @@ Tour | q | somme/compteur
 
 4. Faux, l'ordre des instructions est primordiale dans un algorithme. Une modification ou une erreur dans l'ordre des instruction peut induire une erreur du resultat ou bloque l'algorithme. 
 
-## Parie 2 - Le magasin a-t-il atteint son objectif?
+## Parie B - Le magasin a-t-il atteint son objectif?
 
-1. Le pseudo-code qui affiche 
-- Le chiffre d'affaire :
+1. Le pseudo-code: 
 
 ```
 LIRE liste_montant 
@@ -196,13 +195,9 @@ LIRE objectif
 
 chiffre d'affaire <- 0
 nombre de vente <- 0 
-
-Pour chaque produit DANS liste_montant
-    prix <- prix du produit 
-    quantite <- quantite vendue du produit 
-
-    Chiffre d'affaire <- chiffre d'affaire + prix * quantite
-    nombre de vente <- nombre de vente + quantite
+Pour chaque montant DANS liste_montant
+    Chiffre d'affaire <- chiffre d'affaire + montant
+    nombre de vente <- nombre de vente + 1
 
     AFFICHER chiffre d'affaire
     AFFICHER nombre de vente 
@@ -216,10 +211,39 @@ Pour chaque produit DANS liste_montant
 FIN POUR 
 ```
 
-- Le nombre de ventes:
+2. Le logigramme
 
-- "Objectif atteint / non atteint":
+```mermaid 
+flowchart TD
+A([Debut]) --> B[/Lire liste_montant et objectif/]
+B --> C{chiffre d'affaire = 0 et nombre de ventes = 0}
+C --> D{il reste des montant ?}
+D -->|Oui| E[Ajouter le montant au chiffre d'affaire et 1 a nombre de ventes]
+D -->|Non| F[Afficher chiffre d'affaire et nombre de ventes]
+E --> D
+F --> G{chiffre d'affaire >= objectif ?}
+G -->|Oui| H[/Afficher "Objectif atteint"/]
+G -->|Non| I[reste = chiffre d'affaire - objectif]
+I --> J[/Afficher " objectif non atteint, il manque reste euro"/]
+J --> K([Fin])
+```
 
-2. 
+3. La trace 
 
-3. 
+montants | chiffre d'affaire | message affiche |
+|---|---|---|
+45 | 45 | objectif non atteint, il manque 255 euro |
+120 | 165 | objectif non atteint, il manque 135 euro |
+30 | 195 | objectif non atteint, il manque 105 euro |
+80 | 275 | objectif non atteint, il manque 25 euro |
+
+## Partie C - auto-evaluation 
+
+Je sais | 0 a 3 |
+|---|---|
+identifier entrées, traitement et sorties | 2 |
+écrire un pseudo-code avec une condition | 1 |
+écrire un pseudo-code avec une boucle | 1 |
+dessiner un logigramme | 2 |
+faire la trace d'un algorithme | 3 |
+

@@ -13,9 +13,9 @@
 
 ### Reflexion
 
-1. ?
+1. Oui. aucune 
 
-2. L'algorithme ne fonctionne plus
+2. L'algorithme ne fonctionne plus.
 
 3. Non, il ne fonctionne plus. Il faudrait ajouter une etape avant l'etape 7 pour ajouter du the. 
 
@@ -45,15 +45,18 @@ Chiffre d'affaire du mois, et objectif du mois | Verifier si le chiffre d'affair
 ## Prix TTC 
 
 ```
+DEBUT
 LIRE prix_HT 
 TVA <- prix_HT * 0.055 
 prix_TTC <- prix_HT + TVA 
 AFFICHER prix_TTC
+FIN
 ```
 
 ## Ventes
 
 ```
+DEBUT 
 LIRE liste_montant 
 compteur <- 0 
 POUR chaque montant DANS liste_montant 
@@ -62,25 +65,39 @@ POUR chaque montant DANS liste_montant
     FIN SI 
 FIN POUR 
 AFFICHER compteur
+FIN
 ```
 
 ## Maximun 
 
-? 
+```
+DEBUT 
+    LIRE montants
+    temp_max ← 0
+    POUR chaque élément DE montants FAIRE 
+        SI élément > temp_max ALORS
+            temp_max ← élément
+        FIN SI
+    FIN POUR
+    montant_maximum ← temp_max
+    AFFICHER montant_maximum
+FIN
+```
 
 ### Reflexion
 
-1. ? 
+1. Le maximun a ete initie a 0. 
 
 2. Les briques utilisees pour chaque algorithme 
-- Prix TTC : variable  
+- Prix TTC : sequence, variable  
 - Ventes : sequence, variable, repetition et condition 
-- Maximum : ? 
+- Maximum : sequence, variable, repetition et condition  
 
 # Application 0.4 - Dessiner la livraison gratuite 
 ## Pseudo-code 
 
 ```
+DEBUT
 LIRE liste_commandes 
 POUR chaque commande DANS  liste_commandes 
     montant <- montant de la commande 
@@ -92,6 +109,7 @@ POUR chaque commande DANS  liste_commandes
     total <- montant + livraison 
     AFFICHER total 
 FIN pour 
+FIN
 ```
 
 ## Logigramme 
@@ -113,7 +131,7 @@ J --> K([Fin])
 ```
 
 ### Reflexion 
-1. J'ai 4 losanges dans le logigramme. Il corrispond au nombre de point de traitement dans mon algorithme. 
+1. J'ai 4 losanges dans le logigramme. Ils correspondent aux nombres de point de traitement dans mon algorithme. 
 
 2.  Teste de l'algorithme
 
@@ -140,7 +158,6 @@ Oui j'obtient 75, 43 et 46.50 euro.
 3. Oui, l'algorithme pourrait appliquer une livraison de 6.50 euro au lieu des 3 euro programmer pour Clermond-Ferrand. 
 
 # Application 0.5 - Faire la trace d'un algorithme
-## 
 
 1. Tableau 
 
@@ -168,9 +185,9 @@ Tour | q | somme/compteur
 
 ### Reflexion 
 
-- L'algorithme calcule ?
+- L'algorithme calcule la moyenne des valeurs positives.
 
-- La valeur de q peut influence le resultat finale. En prenant q strictement positive les valeurs somme/compteur ? 
+- La valeur de q peut influence le resultat finale. En prenant q strictement positive la valeur somme/compteur ne prend en compte que la moyenne des valeurs de q positive et ignore les valeurs nulles.   
 
 - Si toutes les quantites valent zero, le compteur reste a zero et la division par zero genere une erreur (ZeroDivisionError).
 
@@ -190,6 +207,7 @@ Tour | q | somme/compteur
 1. Le pseudo-code: 
 
 ```
+DEBUT
 LIRE liste_montant 
 LIRE objectif 
 
@@ -208,7 +226,8 @@ Pour chaque montant DANS liste_montant
         difference <- objectif - chiffre d'affaire 
         AFFICHER "objectif non atteint, il manque" difference " euro"
     FIN SI
-FIN POUR 
+FIN POUR
+FIN 
 ```
 
 2. Le logigramme

@@ -75,4 +75,50 @@ prix_brut = prix_brut.replace(",",".")
 float(prix_brut) # 9.9
 
 # --- Application 2.6 ---
+date_vente = "2026-02-04" 
+morceaux = date_vente.split("-")
+print(morceaux) # ['2026', '02', '04']
+ou 
+print(morceaux[0]) # 2026 pour l'annee
+print(morceaux[1]) # 02 pour le mois 
+print(morceaux[2]) # 04 pour le jour 
 
+print(f"{morceaux[2]}/{morceaux[1]}/{morceaux[0]}")  # 04/02/2026 
+
+# Reflexion : la methode la plus robuste est le split si le format change un peu. 
+# parce que le split decoupe au niveau de separateurs alors que le slicing decoupe a des positions fixes ce qui n'est pas l'ideale. 
+
+# --- Activite de fin de guide ---
+ligne = "V047;  riom ;  JUS DE POMME ;8;3,50" 
+
+# 1 . Decoupage 
+print(ligne.split(";")) # ['V047', '  riom ', '  JUS DE POMME ', '8', '3,50']
+
+# 2 et 3 . Rangement et nettoyage 
+morceaux = ligne.split(";")
+id_vente = morceaux[0]
+print(id_vente)                                     # V047
+magasin = morceaux[1].strip().capitalize()
+print(magasin)                                      # Riom
+produit = morceaux[2].strip().lower().capitalize()
+print(produit)                                      # Jus de pomme 
+quantite = int(morceaux[3])
+print(quantite)                                     # 8 
+prix_unitaire = float(morceaux[4].replace(",","."))
+print(prix_unitaire)                                # 3.5 
+
+# 4 . le montant de la vente 
+montant = prix_unitaire * quantite 
+print(montant)                                      # 28.0
+ou 
+print(f"Montant de la vente : {montant:.2f} €")     # Montant de la vente : 28.00 €
+
+# 5 . Identifiant 
+print(id_vente.startswith("V"))                     # True 
+
+# 6 . Affichage 
+# Vente V047 | Riom | Jus de pomme | 8 x 3.50 € = 28.00 €
+print(f"Vente {id_vente} | {magasin} | {produit} | {quantite} x {prix_unitaire} € = {montant:.2f} €")
+
+# Identifiant valide : True
+print(f"Identifiant valide : {id_vente.startswith("V")}")

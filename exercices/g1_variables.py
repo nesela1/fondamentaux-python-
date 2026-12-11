@@ -125,15 +125,44 @@ print(int(quantite) * 2)  # avec conversion
 # Réflexion 3 : input() ne devine pas le type voulu, il renvoie le texte tapé.
 
 # --- Activité de fin de guide ---
+#1 . Informations 
 produit = input("Le nom du produit : ")
 quantite = int(input("Quantité : "))
 prix_unitaire = float(input("Prix unitaire : "))
+
+# 2 . Montant hors remise 
 montant = quantite * prix_unitaire 
 print (f" Montant hors remise : {montant:.2f} €")
+
+# 3 . Remise 
 remise = montant >= 50 
 print (remise)
+
+# 4 . Montant final 
 montant_final = montant * 0.9 if remise else montant 
 print (f" Montant final : {montant_final:.2f} €")
+
+# 5 . Chiffre d'affaire total 
+ca_avant = float(input("Chiffre d'affaire deja realise : "))
+ca_total = ca_avant + montant_final 
+print (f" Chiffre d'affaire total : {ca_total:.2f} €")
+
+# 6 . Ticket de caisse 
+print("=" * 20)
+produit = input("Produit : ")
+quantite = int(input("Quantité : "))
+prix_unitaire = float(input("Prix unitaire : "))
+montant = quantite * prix_unitaire 
+print (f" Montant : {montant:.2f} €")
+remise = montant >= 50 
+print (f" Remise appliquee : {remise}")
+montant_final = montant * 0.9 if remise else montant 
+print (f" A payer : {montant_final:.2f} €")
+ca_avant = 100
+ca_total = ca_avant + montant_final 
+print (f" CA de la journee : {ca_total:.2f} €")
+print("=" * 20)
+
 
 
                             

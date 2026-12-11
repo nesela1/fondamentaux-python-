@@ -163,6 +163,17 @@ ca_total = ca_avant + montant_final
 print (f" CA de la journee : {ca_total:.2f} €")
 print("=" * 20)
 
+# Réflexion 1 :
+# Entrées : le produit, la quantité, le prix unitaire, le CA déjà réalisé.
+# Traitement : calculer le montant, vérifier la remise, calculer le montant à payer
+# et le nouveau CA.
+# Sorties : le ticket de caisse.
 
+# Réflexion 2 : le calcul du chiffre d'affaires (ca_total = ca_avant + montant_final),
+# car je n'avais pas compris la différence entre le CA déjà réalisé et le nouveau.
+
+# Réflexion 3 : le montant devient négatif, il n'y a pas de remise et le CA diminue.
+# On peut l'accepter pour un remboursement, mais sinon c'est une erreur de saisie :
+# il vaudrait mieux distinguer les deux cas.
 
                             

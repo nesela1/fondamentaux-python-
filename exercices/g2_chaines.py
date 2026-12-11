@@ -13,7 +13,9 @@ print(produit[8])
 # --- Application 2.2 ---
 
 vente = "CLE-2026-02-04-V021"
-print(vente[ :4]) ou print(vente[0:4])
+print(vente[ :4]) 
+
+print(vente[0:4])
 print(vente[4:14])
 print(vente[-4:])
 print(vente[9:11])
@@ -62,12 +64,12 @@ print(f"[{m1}], [{m2}], [{m3}]") #[ISSOIRE], [Issoire], [Issoire]
 
 # --- Application 2.5 ---
 prix_brut = "9,90"
-float(prix_brut)  
+# float (prix_brut)
 
-# Traceback (most recent call last): File "<python-input-23>", line 1, in <module>
-# float(prix_brut)
-# ~~~~~^^^^^^^^^^^
-# ValueError: could not convert string to float: '9,90
+#Traceback (most recent call last):
+# File "<python-input-1>", line 1, in <module>
+# prix_brut = float(prix_brut)
+#ValueError: could not convert string to float: '9,90'
 
 # Correction 
 prix_brut = "9,90"
@@ -109,8 +111,8 @@ print(prix_unitaire)                                # 3.5
 
 # 4 . le montant de la vente 
 montant = prix_unitaire * quantite 
-print(montant)                                      # 28.0
-ou 
+print(montant)                                      # 28.0 
+
 print(f"Montant de la vente : {montant:.2f} €")     # Montant de la vente : 28.00 €
 
 # 5 . Identifiant 

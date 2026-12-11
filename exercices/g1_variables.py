@@ -125,3 +125,15 @@ print(int(quantite) * 2)  # avec conversion
 # Réflexion 3 : input() ne devine pas le type voulu, il renvoie le texte tapé.
 
 # --- Activité de fin de guide ---
+produit = input("Le nom du produit : ")
+quantite = int(input("Quantité : "))
+prix_unitaire = float(input("Prix unitaire : "))
+montant = quantite * prix_unitaire 
+print (f" Montant hors remise : {montant:.2f} €")
+remise = montant >= 50 
+print (remise)
+montant_final = montant * 0.9 if remise else montant 
+print (f" Montant final : {montant_final:.2f} €")
+
+
+                            

@@ -198,5 +198,5 @@ print(catalogue - vendus)      # {'Miel de montagne'}
 print(en_stock & vendus)       # {'Pommes', 'Jus de pomme', 'Yaourt nature', 'Eau gazeuse'}
 
 # 6. Resume 
-print(stock_riom)              # stock final : 
+print(stock_riom)              
 print(max(stock_riom, key = stock_riom.get))    

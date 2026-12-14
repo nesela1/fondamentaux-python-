@@ -161,3 +161,85 @@ print(f"taux de fidelisation : {taux:.1%}")
 # clients_fevrier - clients_janvier : donne les nouveaux clients 
 
 # --- Activite de fin de guide ---
+
+stock_riom = {"Pommes": 30, "Yaourt nature": 48, "Jus de pomme": 24, "Eau gazeuse": 60}
+prix = {"Pommes": 3.20, "Yaourt nature": 1.50, "Jus de pomme": 3.50, "Eau gazeuse": 0.90, "Miel de montagne": 9.90}
+produits_vendus_riom = ["Yaourt nature", "Jus de pomme", "Pommes", "Eau gazeuse", "Yaourt nature", "Pommes", "Jus de pomme", "Yaourt nature", "Eau gazeuse", "Pommes"]
+
+# 1. ajout "Miel de montagne" au stock 
+stock_riom ["Miel de montagne"] = 10 
+
+# 2. Ventes 
+stock_riom["Yaourt nature"] = stock_riom["Yaourt nature"] + 5
+stock_riom["Jus de pomme"] = stock_riom["Jus de pomme"] + 8 
+
+print(stock_riom)
+# {'Pommes': 30, 'Yaourt nature': 53, 'Jus de pomme': 32, 'Eau gazeuse': 60} 
+
+# 3. Valeur du stock 
+valeur = stock_riom["Pommes"] * prix["Pommes"]
+print(f" La valeur du stock: {valeur:.2f} euro")
+#  La valeur du stock: 96.00 euro 
+
+# 4. Porduit distincts 
+# Le nombre de vente : 10 
+print(len(produits_vendus_riom))
+
+# Le nombre de produits differents vendus : 4 
+vendus = set(produits_vendus_riom)
+print(len(vendus))
+
+# 5. Comparaison 
+catalogue = set(prix.keys())
+en_stock = set(stock_riom.keys())
+vendus = set(produits_vendus_riom)
+
+print(catalogue - vendus)      # {'Miel de montagne'}
+print(en_stock & vendus)       # {'Pommes', 'Jus de pomme', 'Yaourt nature', 'Eau gazeuse'}
+
+# 6. Resume 
+print(stock_riom)              # stock final : 
+print(max(stock_riom, key = stock_riom.get))    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 5. Comparaison 
+produits_catalogue = set(prix.keys())
+print(produits_catalogue)
+# {'Jus de pomme', 'Pommes', 'Eau gazeuse', 'Yaourt nature', 'Miel de montagne'}
+
+print(sorted(produits_catalogue - produits_diff_vendus))
+# ['Miel de montagne']
+
+
+# produits en stock et vendus : 
+
+
+# 6. Resume 
+stock_final = stock_riom 
+# Le stock final : 
+
+print(max(stock_final, key=stock_final.get()))
+
+
+
+

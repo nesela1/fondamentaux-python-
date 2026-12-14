@@ -159,3 +159,5 @@ print(f"taux de fidelisation : {taux:.1%}")
 # Reflexion : non il ne donne pas la meme chose 
 # clients_janvier - clients_fevrier : donne les clients perdus
 # clients_fevrier - clients_janvier : donne les nouveaux clients 
+
+# --- Activite de fin de guide ---

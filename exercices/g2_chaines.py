@@ -1,4 +1,4 @@
-# Guide 2 - Les chaînes de caractères
+# Guide 2 : Les chaînes de caractères
 
 # --- Application 2.1 ---
 
@@ -14,7 +14,7 @@ print(produit[8])
 
 vente = "CLE-2026-02-04-V021"
 print(vente[ :4]) 
-
+#ou 
 print(vente[0:4])
 print(vente[4:14])
 print(vente[-4:])
@@ -80,7 +80,7 @@ float(prix_brut) # 9.9
 date_vente = "2026-02-04" 
 morceaux = date_vente.split("-")
 print(morceaux) # ['2026', '02', '04']
-ou 
+# ou 
 print(morceaux[0]) # 2026 pour l'annee
 print(morceaux[1]) # 02 pour le mois 
 print(morceaux[2]) # 04 pour le jour 

@@ -18,7 +18,7 @@ print(len(prix))
 print(prix["Miel de montagne"])       # 9.9
 
 # 2. "Kiwi"
-print(prix["Kiwi"])
+#print(prox["Kiwi"])
 # KeyError : 'Kiwi'
 
 # 3. valeur par defaut 

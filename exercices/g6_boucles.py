@@ -95,3 +95,55 @@ for rang, produit in enumerate(top_produits,start=1):
 
 # --- Application 6.3 --- 
 
+quantites = [6, 2, 8, 3, 8, 1] 
+prix = [3.20, 2.10, 1.50, 4.20, 3.50, 9.90]
+
+# 1.a quantite totale avec une boucle : Quantite totale : 28.00
+total = 0
+for quantite in quantites:
+    total = total + quantite
+print(f"Quantite totale : {total:.2f}")
+
+# 1.b verification avec sum()
+quantite_total = sum(quantites)      # 28 
+
+# 2. Chiffre d'affaires total
+for i in range(len(quantites)):
+    ca_total = quantites[i]* prix[i]
+    print(f"Chiffre d'affaire total: {ca_total:.2f} euro")
+
+# Chiffre d'affaire total: 19.20 euro
+# Chiffre d'affaire total: 4.20 euro
+# Chiffre d'affaire total: 12.00 euro
+# Chiffre d'affaire total: 12.60 euro
+# Chiffre d'affaire total: 28.00 euro
+# Chiffre d'affaire total: 9.90 euro
+
+# 3. La plus petite quantite sans min()
+plus_petite = quantites[0]
+for quantite in quantites:
+    if quantite < plus_petite: 
+        plus_petite = quantite
+print(plus_petite) 
+
+# 1 
+
+# Reflexion: test 
+quantites = [6, 2, 8, 3, 8, 1] 
+prix = [3.20, 2.10, 1.50, 4.20, 3.50]
+
+for i in range(len(quantites)):
+    ca_total = quantites[i]* prix[i]
+    print(f"Chiffre d'affaire total: {ca_total:.2f} euro")
+
+# Chiffre d'affaire total: 19.20 euro
+# Chiffre d'affaire total: 4.20 euro
+# Chiffre d'affaire total: 12.00 euro
+# Chiffre d'affaire total: 12.60 euro
+# Chiffre d'affaire total: 28.00 euro
+# Traceback (most recent call last):
+#  File "<python-input-13>", line 2, in <module>
+#    ca_total = quantites[i]* prix[i]
+#                            ~~~~^^^
+# IndexError: list index out of range
+

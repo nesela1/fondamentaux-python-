@@ -180,24 +180,92 @@ if not champ:
 vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "-5", "prix": "2.10"}
 
 # 1. Verification de l'identifiant 
-if "V" in vente["id"] and len(vente["id"]) == 4: 
+if vente["id"].startswith("V") and len(vente["id"]) == 4: 
     print("Yes")
 else: 
     print("Non")
 # Yes 
 
 # 2. Verification de l'appartenance du magasin / apres nettoyage 
-vente["magasin"]= vente["magasin"].strip().capitalize()
-if vente["magasin"] in ["Clermont", "Riom", "Issoire"]:
+magasin = vente["magasin"].strip().capitalize()
+if magasin in ["Clermont", "Riom", "Issoire"]:
     print("Yes")
 else:
     print("Non")
 # Yes 
 
 # 3. Verification de la qunatite 
+if vente["quantite"].strip() == "":
+    print("Quantite vide")
+else: 
+    quantite = int(vente["quantite"])
+    if quantite <= 0: 
+        print("Quantite negative ou nulle")
+    else: 
+        print("Quantite strictement positive")
+# Quantite negative ou nulle
 
+# 4. Verification du prix 
+if vente["prix"].strip() == "":
+    print("Prix manquant")
+else: 
+    prix = float(vente["prix"].replace(",","."))
+    if (0.10 <= prix <= 100): 
+        print("Prix valide")
+    else:
+        print("Prix hors [0.10 - 100] euro")
+# Prix valide 
 
+# 5. sum up 
+if not (vente["id"].startswith("V") and len(vente["id"])):
+    print(f"vente {vente['id']} rejetee :identifiant invalide")
+elif not (vente["magasin"].strip().capitalize() in ["Clermont", "Riom", "Issoire"]):
+    print(print(f"vente {vente['id']} rejetee : magasin inconnu"))
+elif vente["quantite"].strip() == "":
+    print(f"vente {vente['id']} rejetee : quantite vide")
+elif int(vente["quantite"])<= 0:
+    print(f"vente {vente['id']} rejetee : quantite negative ou nulle")
+elif vente["prix"].strip() == "":
+    print(f"vente {vente['id']} rejetee : prix manquant")
+elif not ( 0.01 <= float(vente["prix"].replace(",",".")) <= 100):
+    print(f"vente {vente['id']} rejetee : prix hors l'intervale 0.01 - 100 euro ")
+else: 
+    montant = float(vente["prix"].replace(",",".")) * int(vente["quantite"])
+    print(f"vente {vente['id']} valide : montant {montant:.2f} €")
 
+# vente V053 rejetee : quantite negative ou nulle 
+
+# test avec modification du dictionnaire : vente valide en modifiant la quantite de -5 a 5
+vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "5", "prix": "2.10"}
+## vente V053 valide : montant 10.50 €
+
+# test avec modification du dictionnaire : magasin inconnu  "Clermont" -> "Paris"
+vente = {"id": "V053", "magasin": "Paris", "produit": "Carottes", "quantite": "5", "prix": "2.10"}
+## vente V053 rejetee : magasin inconnu
+
+# test avec modification du dictionnaire : quantite vide 
+vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "", "prix": "2.10"}
+## vente V053 rejetee : quantite vide
+
+# test avec modification du dictionnaire : prix "2,10"
+vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "5", "prix": "2,10"}
+## vente V053 valide : montant 10.50 € 
+### il y a le nettoyage donc le resultat reste valide. 
+
+# test avec modification du dictionnaire : prix vide 
+vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "5", "prix": ""}
+## vente V053 rejetee : prix manquant
+
+# Reflexion 1: 
+# nombre de cas tester : 7 
+# avec un dictionnaire qui coche tout les controles je dois avoir : vente V053 valide : montant x euro. 
+
+# Reflexion 2: cas "quantite" ="deux" 
+vente = {"id": "V053", "magasin": "Clermont", "produit": "Carottes", "quantite": "deux", "prix": "2.10"}
+## ValueError: invalid literal for int() with base 10: 'deux'
+
+# Reflexion 3: la data analyste avec les metiers. 
+# la data analyste permet l'analyse et l'aide a la prise de decision a partir de donnees mais c'est le corps du metier qui a le recule necessaire pour verbaliser les conditions et les regles de qualite. 
 
 
 

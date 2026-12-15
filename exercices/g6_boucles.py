@@ -192,4 +192,4 @@ print(f" Taux de rejet : {taux_rejet:.1%}")
 
 # 4 valeurs valides : ['6', '8', '3', '4']
 #  3 valeurs rejetees : ['', 'deux', '-5']
-#  Taux de rejet : 42.9%
+#  Taux de rejet : 42.9% 

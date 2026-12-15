@@ -147,3 +147,49 @@ for i in range(len(quantites)):
 #                            ~~~~^^^
 # IndexError: list index out of range
 
+# --- Application 6.4 --- 
+
+quantites = ["6", "", "8", "deux", "3", "-5", "4"]
+
+# 1. les quantites vides apres strip()
+nb_vide = 0 
+for quantite in quantites:
+    quantite.strip()
+    if quantite == "":
+        nb_vide += 1
+print(f"{nb_vide} quantite vide")
+
+# 1 quantite vide
+
+# 2. 
+nb_valide = 0 
+quantites_valide = []
+for quantite in quantites:
+    if quantite.isdigit() is True: 
+        quantite = int(quantite)
+        nb_valide += 1 
+        quantites_valide.append(quantite)
+print(f" La liste quantites valide contient {nb_valide} chiffres : {quantites_valide}")
+
+# La liste quantites valide contient 4 chiffres : [6, 8, 3, 4]
+
+# 3. 
+quantites = ["6", "", "8", "deux", "3", "-5", "4"]
+
+quantites_valide = []
+quantites_rejetee = []
+for quantite in quantites:  
+    element = quantite.strip()
+    if element.isdigit():
+        quantites_valide.append(element)
+    else: 
+        quantites_rejetee.append(quantite)
+print(f" {len(quantites_valide)} valeurs valides : {quantites_valide}")
+print(f" {len(quantites_rejetee)} valeurs rejetees : {quantites_rejetee}") 
+
+taux_rejet = len(quantites_rejetee) / len(quantites)
+print(f" Taux de rejet : {taux_rejet:.1%}")
+
+# 4 valeurs valides : ['6', '8', '3', '4']
+#  3 valeurs rejetees : ['', 'deux', '-5']
+#  Taux de rejet : 42.9%

@@ -349,7 +349,7 @@ if grosse_vente == 0:
 # Reflexion : pour ne pas perdre de temps et d'espace de stockage et de traitement des donnees. 
 # Sur un fichier a un million de lignes on gagne du temps et on evite les erreurs/bugs. 
 
-# --- Activite de fin de guide ---
+# --- Activite de fin de semaine --- 
 
 ventes = [
     {"id": "V001", "jour": "lundi", "magasin": "Clermont", "produit": "Carottes", "quantite": 1, "prix": 2.10},
@@ -452,3 +452,9 @@ classement = sorted(ca_magasin.items(), key=lambda couple: couple[1], reverse=Tr
 print(classement)
 for rang, (magasin, ca) in enumerate(classement, start=1):
     print(f"{rang}. {magasin} : {ca} euro")
+
+# Reflexion 1: J'ai utilisé l'accumulation pour les ventes, le comptage pour les moyennes, 
+# le regroupement par cle pour les CA, le filtrage pour les produits et la plus grosse vente. 
+# Reflexion 2: oui le code marchera avec 10000 ventes car on utilise des boucles. 
+# Reflexion 3: j'ai repete le meme code avec des petites variables pour le total par magasin et par jour. 
+# la meme boucle pour filtere les produits de Clermont et Issoire.

@@ -384,7 +384,7 @@ print ( "[" + "\n".join(str(vente) for vente in ventes)+ "]")
 #]
 
 # 2. le CA total et le montant moyen par vente: 
-[
+ventes = [
 {'id': 'V001', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Carottes', 'quantite': 1, 'prix': 2.1, 'montant': 2.1},
 {'id': 'V002', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 3, 'prix': 9.9, 'montant': 29.7},
 {'id': 'V005', 'jour': 'lundi', 'magasin': 'Riom', 'produit': 'Yaourt nature', 'quantite': 5, 'prix': 1.5, 'montant': 7.5},
@@ -409,3 +409,22 @@ print(f"Montant moyen : {montant_moyen:.2f} euro")
 # Chiffre d'affaire total : 228.1 euro
 # Montant moyen : 22.81 euro
 
+# 3. CA par magasin et par jour 
+ca_magasin = {}
+ca_jour = {}
+for vente in ventes: 
+    ca_magasin[vente["magasin"]] = ca_magasin.get(vente["magasin"], 0 ) + vente["montant"]
+    ca_jour[vente["jour"]] = ca_jour.get(vente["jour"], 0) + vente["montant"]
+for magasin, ca in ca_magasin.items():
+    print(f"{magasin} : {ca:.2f} euro")
+for jour, ca in ca_jour.items():
+    print(f"{jour} : {ca:.2f} euro")
+
+# Clermont : 123.50 euro
+# Riom : 26.60 euro
+# Issoire : 78.00 euro
+# lundi : 62.50 euro
+# mardi : 123.20 euro
+# mercredi : 42.40 euro
+
+# 4. 

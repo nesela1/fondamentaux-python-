@@ -365,4 +365,47 @@ ventes = [
 ]
 
 # 1. ajout de la cle "montant" a chaque vente 
+for vente in ventes: 
+    vente["montant"] = vente["quantite"] * vente["prix"]
+    vente["montant"] = round(vente["montant"], 2)
+print ( "[" + "\n".join(str(vente) for vente in ventes)+ "]")
+
+#[
+# {'id': 'V001', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Carottes', 'quantite': 1, 'prix': 2.1, 'montant': 2.1}
+# {'id': 'V002', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 3, 'prix': 9.9, 'montant': 29.7}
+# {'id': 'V005', 'jour': 'lundi', 'magasin': 'Riom', 'produit': 'Yaourt nature', 'quantite': 5, 'prix': 1.5, 'montant': 7.5}
+# {'id': 'V009', 'jour': 'lundi', 'magasin': 'Issoire', 'produit': 'Fromage de chèvre', 'quantite': 4, 'prix': 5.8, 'montant': 23.2}
+# {'id': 'V013', 'jour': 'mardi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 7, 'prix': 9.9, 'montant': 69.3}
+# {'id': 'V016', 'jour': 'mardi', 'magasin': 'Riom', 'produit': 'Yaourt nature', 'quantite': 5, 'prix': 1.5, 'montant': 7.5}
+# {'id': 'V019', 'jour': 'mardi', 'magasin': 'Issoire', 'produit': 'Fromage de chèvre', 'quantite': 8, 'prix': 5.8, 'montant': 46.4}
+# {'id': 'V021', 'jour': 'mercredi', 'magasin': 'Clermont', 'produit': 'Pommes', 'quantite': 7, 'prix': 3.2, 'montant': 22.4}
+# {'id': 'V026', 'jour': 'mercredi', 'magasin': 'Riom', 'produit': 'Fromage de chèvre', 'quantite': 2, 'prix': 5.8, 'montant': 11.6}
+# {'id': 'V030', 'jour': 'mercredi', 'magasin': 'Issoire', 'produit': 'Carottes', 'quantite': 4, 'prix': 2.1, 'montant': 8.4}
+#]
+
+# 2. le CA total et le montant moyen par vente: 
+[
+{'id': 'V001', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Carottes', 'quantite': 1, 'prix': 2.1, 'montant': 2.1},
+{'id': 'V002', 'jour': 'lundi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 3, 'prix': 9.9, 'montant': 29.7},
+{'id': 'V005', 'jour': 'lundi', 'magasin': 'Riom', 'produit': 'Yaourt nature', 'quantite': 5, 'prix': 1.5, 'montant': 7.5},
+{'id': 'V009', 'jour': 'lundi', 'magasin': 'Issoire', 'produit': 'Fromage de chèvre', 'quantite': 4, 'prix': 5.8, 'montant': 23.2},
+{'id': 'V013', 'jour': 'mardi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 7, 'prix': 9.9, 'montant': 69.3},
+{'id': 'V016', 'jour': 'mardi', 'magasin': 'Riom', 'produit': 'Yaourt nature', 'quantite': 5, 'prix': 1.5, 'montant': 7.5},
+{'id': 'V019', 'jour': 'mardi', 'magasin': 'Issoire', 'produit': 'Fromage de chèvre', 'quantite': 8, 'prix': 5.8, 'montant': 46.4},
+{'id': 'V021', 'jour': 'mercredi', 'magasin': 'Clermont', 'produit': 'Pommes', 'quantite': 7, 'prix': 3.2, 'montant': 22.4},
+{'id': 'V026', 'jour': 'mercredi', 'magasin': 'Riom', 'produit': 'Fromage de chèvre', 'quantite': 2, 'prix': 5.8, 'montant': 11.6},
+{'id': 'V030', 'jour': 'mercredi', 'magasin': 'Issoire', 'produit': 'Carottes', 'quantite': 4, 'prix': 2.1, 'montant': 8.4}
+]
+
+ca_total = 0 
+for vente in ventes: 
+    ca_total += vente["montant"]
+    ca_total = round(ca_total, 2)
+print(f"Chiffre d'affaire total : {ca_total} euro")
+nb_vente = len(ventes)
+montant_moyen = ca_total/nb_vente 
+print(f"Montant moyen : {montant_moyen:.2f} euro")
+
+# Chiffre d'affaire total : 228.1 euro
+# Montant moyen : 22.81 euro
 

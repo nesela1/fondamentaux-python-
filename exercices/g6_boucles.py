@@ -193,3 +193,89 @@ print(f" Taux de rejet : {taux_rejet:.1%}")
 # 4 valeurs valides : ['6', '8', '3', '4']
 #  3 valeurs rejetees : ['', 'deux', '-5']
 #  Taux de rejet : 42.9% 
+
+# --- Application 6.5 --- 
+
+stock = {"Pommes": 34, "Carottes": 3, "Miel de montagne": 12, "Jus de pomme": 0, "Yaourt nature": 4}
+
+# 1. produit : quantite 
+for produit, quantite in stock.items():
+    print(f" {produit} : {quantite}")
+
+#  Pommes : 34
+#  Carottes : 3
+#  Miel de montagne : 12
+#  Jus de pomme : 0
+#  Yaourt nature : 4
+
+# 2. Affichage RUPTURE ou A COMMANDER ou rien 
+for produit, quantite in stock.items():
+    if quantite == 0 : 
+        print(f"{produit} : RUPTURE")
+    elif quantite < 5 : 
+        print(f"{produit} : A COMMANDER")
+
+# Carottes : A COMMANDER
+# Jus de pomme : RUPTURE
+# Yaourt nature : A COMMANDER
+
+# 3. Construction de la liste a_commander: 
+
+a_commander = []
+for produit, quantite in stock.items():
+    if quantite <=5:
+        a_commander.append(produit)
+print(f"La liste des produits a commande : {",".join(a_commander)}")
+
+# La liste des produits a commande : Carottes,Jus de pomme,Yaourt nature
+
+# --- Application 6.6 --- 
+ventes = [
+    {"produit": "Pommes", "categorie": "Fruits et légumes", "quantite": 6, "prix": 3.20},
+    {"produit": "Miel de montagne", "categorie": "Épicerie", "quantite": 3, "prix": 9.90},
+    {"produit": "Carottes", "categorie": "Fruits et légumes", "quantite": 2, "prix": 2.10},
+    {"produit": "Lentilles vertes", "categorie": "Épicerie", "quantite": 8, "prix": 4.20},
+    {"produit": "Pommes", "categorie": "Fruits et légumes", "quantite": 4, "prix": 3.20},
+]
+
+# 1. nb de vente par categorie
+nb_vente_cat = {}
+for vente in ventes: 
+    categorie = vente["categorie"]
+    if categorie not in nb_vente_cat: 
+        nb_vente_cat[categorie] = nb_vente_cat.get(categorie, 0) + 1
+    else:
+        nb_vente_cat[categorie] = nb_vente_cat[categorie] + 1
+print(nb_vente_cat)
+
+# {'Fruits et légumes': 3, 'Épicerie': 2}
+
+# 2. Quantite vendue par categorie 
+quantite_cat = {}
+for vente in ventes: 
+    quantite = vente["quantite"]
+    categorie = vente["categorie"]
+    if categorie not in quantite_cat:
+        quantite_cat[categorie] = quantite_cat.get(categorie, 0) + vente["quantite"]
+    else: 
+        quantite_cat[categorie] = quantite_cat.get(categorie) + vente["quantite"]
+print(quantite_cat)
+
+# {'Fruits et légumes': 12, 'Épicerie': 11}
+
+# 3. ca_cat
+ca_cat = {}
+for vente in ventes: 
+    categorie = vente["categorie"]
+    montant = vente["quantite"] * vente["prix"]
+    if categorie not in ca_cat:
+        ca_cat[categorie] = ca_cat.get(categorie, 0) + montant
+    else: 
+        ca_cat[categorie] = ca_cat.get(categorie) + montant 
+print("Chiffre d'affaire par categorie : ")
+for categorie, ca in ca_cat.items(): 
+    print(f"{categorie} : {ca:.2f} euro")
+
+# Chiffre d'affaire par categorie : 
+# Fruits et légumes : 181.00 euro
+# Épicerie : 316.50 euro

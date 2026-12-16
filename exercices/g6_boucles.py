@@ -133,7 +133,7 @@ quantites = [6, 2, 8, 3, 8, 1]
 prix = [3.20, 2.10, 1.50, 4.20, 3.50]
 
 for i in range(len(quantites)):
-    ca_total = quantites[i]* prix[i]
+  # ca_total = quantites[i]* prix[i]
     print(f"Chiffre d'affaire total: {ca_total:.2f} euro")
 
 # Chiffre d'affaire total: 19.20 euro
@@ -427,4 +427,28 @@ for jour, ca in ca_jour.items():
 # mardi : 123.20 euro
 # mercredi : 42.40 euro
 
-# 4. 
+# 4. produit par magasin et produit dans les deux: 
+produit_clermont = {vente["produit"] for vente in ventes if vente["magasin"]=="Clermont"}
+produit_issoire = {vente["produit"] for vente in ventes if vente["magasin"] == "Issoire"}
+print(f"Produit vendus a Clermont: {produit_clermont}")
+print(f"Produit vendus a Issoire: {produit_issoire}")
+print(f"Produit dans les deux:", produit_clermont & produit_issoire)
+
+# Produit vendus a Clermont: {'Pommes', 'Carottes', 'Miel de montagne'}
+# Produit vendus a Issoire: {'Fromage de chèvre', 'Carottes'}
+# Produit dans les deux: {'Carottes'}
+
+# 5. la vente au plus gros montant: 
+meilleur_vente = ventes[0]
+for vente in ventes: 
+    if vente["montant"] > meilleur_vente["montant"]:
+        meilleur_vente = vente
+print(meilleur_vente)
+
+# {'id': 'V013', 'jour': 'mardi', 'magasin': 'Clermont', 'produit': 'Miel de montagne', 'quantite': 7, 'prix': 9.9, 'montant': 69.3}
+
+# 6. classement des magasins par CA avec enumerate(): 
+classement = sorted(ca_magasin.items(), key=lambda couple: couple[1], reverse=True)
+print(classement)
+for rang, (magasin, ca) in enumerate(classement, start=1):
+    print(f"{rang}. {magasin} : {ca} euro")

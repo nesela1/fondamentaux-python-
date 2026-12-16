@@ -279,3 +279,71 @@ for categorie, ca in ca_cat.items():
 # Chiffre d'affaire par categorie : 
 # Fruits et légumes : 181.00 euro
 # Épicerie : 316.50 euro
+
+# 4. La categorie qui rapporte le plus 
+ca_cat = {"Fruits et légumes": 181, "Épicerie": 316.50}
+meilleure_cat = None
+meilleur_ca = None
+for categorie, ca in ca_cat.items(): 
+    if meilleur_ca is None or ca> meilleur_ca: 
+        meilleure_cat = categorie
+        meilleur_ca = ca
+print(f"La categorie qui rapporte le plus : {meilleure_cat} ({meilleur_ca:.2f} euro)")
+
+# La categorie qui rapporte le plus : Épicerie (316.50 euro)
+
+# Reflexion 1:
+# ce qui reste identique la structure on commence par un dictionnaire vide, une boucle puis le resultat a la fin. 
+# ce qui change la cle et la valeur dans ventes a chaque fois. 
+
+# Reflexion 2: 
+# dans SQL cela correspond a GROUP BY. 
+# dans Excel cela correspond a un tableau croise dynamique. 
+
+# --- Application 6.7 ---
+epargne = 0 
+epargne_par_semaine = 35
+nb_semaine = 0 
+objectif = 480 
+while epargne < objectif:
+    epargne += epargne_par_semaine
+    nb_semaine += 1
+    print(f"Semaine {nb_semaine} : {epargne} euro epargne")
+print(f" Nombre de semaines necessaires : {nb_semaine}")
+
+# Semaine 1 : 35 euro epargne
+# Semaine 2 : 70 euro epargne
+# Semaine 3 : 105 euro epargne
+# Semaine 4 : 140 euro epargne
+# Semaine 5 : 175 euro epargne
+# Semaine 6 : 210 euro epargne
+# Semaine 7 : 245 euro epargne
+# Semaine 8 : 280 euro epargne
+# Semaine 9 : 315 euro epargne
+# Semaine 10 : 350 euro epargne
+# Semaine 11 : 385 euro epargne
+# Semaine 12 : 420 euro epargne
+# Semaine 13 : 455 euro epargne
+# Semaine 14 : 490 euro epargne
+# Nombre de semaines necessaires : 14
+
+# 2. JAI PAS COMPRIS ????
+
+# Reflexion : ???
+
+# --- Application 6.8 --- 
+montants = [19.2, 4.2, 59.4, 33.6, 73.2, 7.5]
+grosse_vente = 0
+for montant in montants: 
+    if montant > 50:
+        print(f"Le montant de la vente : {montant} (position: {montants.index(montant)})")
+        grosse_vente += 1
+        break
+    if montant < 50: 
+        continue
+if grosse_vente == 0:
+    print("Aucune grosse vente")
+
+# Le montant de la vente : 59.4 (position: 2)
+
+
